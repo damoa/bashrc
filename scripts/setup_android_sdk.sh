@@ -21,7 +21,11 @@ else
 
   echo 'Installing SDK components...'
   yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses
-  sdkmanager --sdk_root=$ANDROID_HOME "platform-tools" "platforms;android-31" "emulator" "system-images;android-31;google_apis;x86_64"
+  # x86
+  # sdkmanager --sdk_root=$ANDROID_HOME "platform-tools" "platforms;android-31" "emulator" "system-images;android-31;google_apis;x86_64"
+
+  # arm
+  sdkmanager --sdk_root=$ANDROID_HOME "platform-tools" "platforms;android-31" "emulator" "system-images;android-31;google_apis;arm64-v8a"
 
   echo 'creating AVD...'
   if emulator -list-avds | grep -q "test_avd"; then
