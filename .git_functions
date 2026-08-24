@@ -1,3 +1,8 @@
 parse_git_branch() {
-  git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+  # git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+  # Check if the current directory is a git repository
+  if git rev-parse --is-inside-work-tree &>/dev/null; then
+    # If it is, execute the command to get the current branch
+    git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+  fi
 }
