@@ -9,10 +9,11 @@ else
   sudo apt-get update
   sudo apt-get install -y wget unzip openjdk-17-jdk
   #wget $(curl -s https://developer.android.com/studio | grep -o 'https://dl.google.com/android/repository/commandlinetools-linux-[0-9]*_latest.zip' | head -n 1)
-  wget 'https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip'
+  wget https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -O cmdline-tools.zip
   mkdir -p $HOME/android-sdk/cmdline-tools
-  unzip commandlinetools-linux-*_latest.zip -d $HOME/android-sdk/cmdline-tools
-  rm commandlinetools-linux-*_latest.zip
+  unzip cmdline-tools.zip -d $HOME/android-sdk/cmdline-tools
+
+  rm cmdline-tools.zip
   mv $HOME/android-sdk/cmdline-tools/cmdline-tools $HOME/android-sdk/cmdline-tools/latest
   export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
   export ANDROID_HOME=$HOME/android-sdk
