@@ -7,10 +7,9 @@ else
   echo "export PATH=\$PATH:\$JAVA_HOME/bin:\$ANDROID_SDK_HOME:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/emulator:\$PATH" >> ~/.bashrc
   echo "Installing Android SDK"
   sudo apt-get update
-  sudo apt-get install -y wget unzip
+  sudo apt-get install -y wget unzip openjdk-17-jdk
+  #wget $(curl -s https://developer.android.com/studio | grep -o 'https://dl.google.com/android/repository/commandlinetools-linux-[0-9]*_latest.zip' | head -n 1)
   wget https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -O cmdline-tools.zip
-
-
   mkdir -p $HOME/android-sdk/cmdline-tools
   unzip cmdline-tools.zip -d $HOME/android-sdk/cmdline-tools
 
