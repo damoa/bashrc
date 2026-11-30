@@ -8,6 +8,7 @@ source ~/bashrc/.functions
 source ~/bashrc/.general_aliases
 source ~/bashrc/.git_aliases
 source ~/bashrc/.git_functions
+source ~/bashrc/.history_setup
 source ~/bashrc/.prompt_layout
 source ~/bashrc/.python_base
 source ~/bashrc/.rails_setup
