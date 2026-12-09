@@ -52,7 +52,10 @@ sudo apt-get install -y --no-install-recommends \
   virt-manager \
   libvirt-daemon-system \
   "$QEMU_PACKAGE" \
+  qemu-system-modules-spice \
   qemu-utils \
+  gir1.2-spiceclientgtk-3.0 \
+  spice-vdagent \
   pkg-config \
   build-essential \
   gobject-introspection \
